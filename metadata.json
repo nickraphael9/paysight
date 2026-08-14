@@ -1,0 +1,6 @@
+{
+  "name": "PaySight SG",
+  "description": "Singapore salary benchmarking, percentile intelligence, IRAS tax & CPF relief calculator, and transparent talent matching based on official MOM & SingStat wage data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
