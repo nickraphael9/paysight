@@ -37,6 +37,7 @@ import { PdfReportModal } from './components/PdfReportModal';
 import { TalentProfileModal } from './components/TalentProfileModal';
 import { NotificationDrawer } from './components/NotificationDrawer';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { DisqusComments } from './components/DisqusComments';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -461,6 +462,9 @@ export default function App() {
 
             </div>
           )}
+
+          {/* User Feedback & Discussions (Disqus) right below landing page */}
+          <DisqusComments identifier="paysight-sg-main-feedback" />
 
         </main>
       )}
