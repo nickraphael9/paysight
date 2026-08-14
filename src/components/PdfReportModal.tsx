@@ -275,7 +275,7 @@ export const PdfReportModal: React.FC<PdfReportModalProps> = ({
                   S${taxResult.chargeableIncome.toLocaleString()}
                 </strong>
                 <span className="text-[10px] text-zinc-500 mt-0.5 block">
-                  After S${taxResult.reliefBreakdown.cappedTotalReliefs.toLocaleString()} reliefs
+                  After S${taxResult.totalAppliedReliefs.toLocaleString()} reliefs
                 </span>
               </div>
 
@@ -299,7 +299,7 @@ export const PdfReportModal: React.FC<PdfReportModalProps> = ({
                   {taxResult.effectiveTaxRate.toFixed(1)}% <span className="text-xs text-zinc-400 font-normal">/ {taxResult.marginalTaxRate}%</span>
                 </strong>
                 <span className="text-[10px] text-zinc-500 mt-0.5 block">
-                  Active Bracket: S${taxResult.bracketsBreakdown.find(b => b.active)?.band.min.toLocaleString()}
+                  Active Bracket: {taxResult.bracketsBreakdown.filter(b => b.taxableInBand > 0).slice(-1)[0]?.bandLabel || 'First S$20,000 (0%)'}
                 </span>
               </div>
 
@@ -308,10 +308,10 @@ export const PdfReportModal: React.FC<PdfReportModalProps> = ({
                   Net Annual Take-Home
                 </span>
                 <strong className="text-base font-black font-mono text-emerald-400 block mt-1">
-                  S${taxResult.netTakeHomeAnnual.toLocaleString()}
+                  S${(annualGross - taxResult.netTaxPayable - taxResult.cpfEmployeeMandatoryRelief).toLocaleString()}
                 </strong>
                 <span className="text-[10px] text-emerald-300/80 mt-0.5 block font-bold">
-                  S${taxResult.netTakeHomeMonthly.toLocaleString()} / mo liquid
+                  S${Math.round((annualGross - taxResult.netTaxPayable - taxResult.cpfEmployeeMandatoryRelief) / 12).toLocaleString()} / mo liquid
                 </span>
               </div>
             </div>
@@ -324,26 +324,26 @@ export const PdfReportModal: React.FC<PdfReportModalProps> = ({
                   <span>Statutory Reliefs Applied (Cap: S$80,000)</span>
                 </span>
                 <span className="text-[11px] font-mono font-bold text-emerald-400">
-                  Total Reliefs: S${taxResult.reliefBreakdown.cappedTotalReliefs.toLocaleString()}
+                  Total Reliefs: S${taxResult.totalAppliedReliefs.toLocaleString()}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                 <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800">
                   <span className="text-[10px] text-zinc-400 block font-medium">Earned Income</span>
-                  <strong className="font-mono text-white font-bold">S${taxResult.reliefBreakdown.earnedIncomeRelief.toLocaleString()}</strong>
+                  <strong className="font-mono text-white font-bold">S${taxResult.earnedIncomeRelief.toLocaleString()}</strong>
                 </div>
                 <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800">
                   <span className="text-[10px] text-zinc-400 block font-medium">Mandatory Employee CPF</span>
-                  <strong className="font-mono text-white font-bold">S${taxResult.reliefBreakdown.cpfEmployeeMandatoryRelief.toLocaleString()}</strong>
+                  <strong className="font-mono text-white font-bold">S${taxResult.cpfEmployeeMandatoryRelief.toLocaleString()}</strong>
                 </div>
                 <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800">
                   <span className="text-[10px] text-zinc-400 block font-medium">SRS & Voluntary CPF</span>
-                  <strong className="font-mono text-white font-bold">S${(taxResult.reliefBreakdown.srsRelief + taxResult.reliefBreakdown.cpfCashTopupRelief).toLocaleString()}</strong>
+                  <strong className="font-mono text-white font-bold">S${(taxResult.srsRelief + taxResult.cpfCashTopupRelief).toLocaleString()}</strong>
                 </div>
                 <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800">
                   <span className="text-[10px] text-zinc-400 block font-medium">Family & Other Reliefs</span>
-                  <strong className="font-mono text-white font-bold">S${(taxResult.reliefBreakdown.spouseRelief + taxResult.reliefBreakdown.childRelief + taxResult.reliefBreakdown.parentRelief).toLocaleString()}</strong>
+                  <strong className="font-mono text-white font-bold">S${(taxResult.spouseReliefAmount + taxResult.childReliefAmount + taxResult.parentReliefAmount + taxResult.lifeInsuranceReliefAmount).toLocaleString()}</strong>
                 </div>
               </div>
             </div>

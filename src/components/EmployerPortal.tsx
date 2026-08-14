@@ -115,7 +115,7 @@ export const EmployerPortal: React.FC<EmployerPortalProps> = ({
         const match = matchCandidateToJob(cand, currentSelectedJob);
         const unlockKey = `${currentSelectedJob.id}:${cand.id}`;
         const isUnlocked = !!unlockedCandidateMap[unlockKey];
-        const introStatus = introStatusMap[unlockKey] || 'none';
+        const introStatus = (introStatusMap[unlockKey] || 'none') as CandidateBlindedCard['introStatus'];
 
         return {
           ...match,

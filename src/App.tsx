@@ -235,7 +235,7 @@ export default function App() {
   };
 
   // Handler: Update Target Percentile & Horizon
-  const handleUpdateTarget = (newTargetPercentile: number, newHorizonYears: number) => {
+  const handleUpdateTarget = (newTargetPercentile: number, newHorizonYears: number = 3) => {
     if (!benchmarkResult) return;
     const targetSalary = calculateSalaryAtPercentile(newTargetPercentile, benchmarkResult.band);
     const plan = calculateIncrementPlan(benchmarkResult.annualGross, targetSalary, newHorizonYears);
